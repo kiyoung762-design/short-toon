@@ -1,0 +1,41 @@
+{
+  "name": "단편만화파일 - 단편 애니·만화 한 편씩",
+  "short_name": "단편만화파일",
+  "description": "짧은 애니메이션과 단편 만화를 한 화면에 하나씩. 감동·힐링, 개그·일상, 판타지·액션, 공포·미스터리. 원본 영상은 유튜브에서 그대로 재생됩니다.",
+  "lang": "ko",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#14111a",
+  "theme_color": "#14111a",
+  "categories": [
+    "entertainment"
+  ],
+  "icons": [
+    {
+      "src": "./icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icon-maskable-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "./icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}
