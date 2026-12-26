@@ -3,7 +3,7 @@
  * - data/videos.json 은 네트워크 우선: 새 목록을 먼저 받고, 네트워크가 없을 때만 마지막 목록을 쓴다.
  * - 유튜브 영상(iframe)·썸네일은 캐시하지 않는다. 원본은 항상 유튜브에서 직접 재생된다.
  */
-const CACHE_NAME = 'shorttoon-v1'; // v1: 2026-12-20 — 단편만화파일 첫 정식 배포(76편) · 상단 G 로그인 없음 · 쿠팡 파트너스(AF1925764) 한 줄 배너 · 크로스 광고 6개 앱(서식왕·급똥·오늘도 심장ON·세모판·고기없소·자재SOS) 순환
+const CACHE_NAME = 'shorttoon-v2'; // v2: 2026-12-26 — 표지 쌈빡 업그레이드(팝아트 만화 컷 일러스트 + 매거진 타이포 + og-cover.jpg) · v1: 2026-12-20 — 단편만화파일 첫 정식 배포(76편) · 상단 G 로그인 없음 · 쿠팡 파트너스(AF1925764) 한 줄 배너 · 크로스 광고 6개 앱(서식왕·급똥·오늘도 심장ON·세모판·고기없소·자재SOS) 순환
 const SHELL = [
   './',
   './index.html',
@@ -13,7 +13,7 @@ const SHELL = [
   './icon-512.png',
   './apple-touch-icon.png',
   './favicon-32.png',
-  './splash.webp',
+  './splash.webp?v=2',
   './icons/ad-geupddong.png',
   './icons/ad-seosikwang.png',
   './icons/ad-simjangon.png',

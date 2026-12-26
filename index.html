@@ -6,7 +6,7 @@
 <title>단편만화파일 — 단편 애니·만화 한 편씩</title>
 <meta name="description" content="짧은 애니메이션과 단편 만화를 한 화면에 하나씩. 감동·힐링, 개그·일상, 판타지·액션, 공포·미스터리. 원본 영상은 유튜브에서 그대로 재생됩니다.">
 <meta name="theme-color" content="#14111a">
-<meta name="app-build" content="2026-12-20-s1">
+<meta name="app-build" content="2026-12-26-s2">
 <link rel="manifest" href="manifest.json">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="icon" href="favicon.ico" sizes="any">
@@ -16,7 +16,11 @@
 <meta name="apple-mobile-web-app-title" content="단편만화파일">
 <meta property="og:title" content="단편만화파일 — 단편 애니·만화 한 편씩">
 <meta property="og:description" content="감동·힐링부터 개그·일상·판타지·액션·공포·미스터리까지. 한 편씩 옆으로 넘겨 보세요.">
-<meta property="og:image" content="icon-512.png">
+<meta property="og:image" content="https://kiyoung762-design.github.io/short-toon/og-cover.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="단편만화파일 — 컬러풀 팝아트 만화 컷 표지">
+<meta name="twitter:card" content="summary_large_image">
 <meta property="og:type" content="website">
 <style>
   :root{
@@ -377,7 +381,7 @@
   }
   .splash .s-amb{                      /* 넓은 화면에서 양옆을 채우는 흐린 배경 */
     position:absolute; inset:-40px; z-index:0; pointer-events:none;
-    background:url("splash.webp") center/cover no-repeat;
+    background:url("splash.webp?v=2") center/cover no-repeat;
     filter:blur(38px) brightness(.38) saturate(1.1);
   }
   /* 가로가 넓은 화면(태블릿·PC)에서는 표지를 잘라내지 않고 세로 그대로 가운데에 둔다 */
@@ -386,27 +390,68 @@
   }
   .splash::after{                    /* 글자 가독용 위아래 결 */
     content:""; position:absolute; inset:0; z-index:2; pointer-events:none;
-    background:linear-gradient(180deg,rgba(0,0,0,.62) 0%,rgba(0,0,0,0) 20%,
-      rgba(0,0,0,0) 52%,rgba(0,0,0,.72) 88%,rgba(0,0,0,.94) 100%);
+    background:
+      radial-gradient(95% 36% at 50% 102%, rgba(0,0,0,.5) 0%, rgba(0,0,0,0) 72%),
+      linear-gradient(180deg,rgba(0,0,0,.55) 0%,rgba(0,0,0,0) 18%,
+        rgba(0,0,0,0) 44%,rgba(0,0,0,.64) 76%,rgba(0,0,0,.9) 93%,rgba(0,0,0,.96) 100%);
   }
   @keyframes splashZoom{ from{transform:scale(1.14)} to{transform:scale(1.0)} }
   .splash .s-brand{
-    position:relative; z-index:3;
-    margin-bottom:calc(56px + env(safe-area-inset-bottom));
+    position:relative; z-index:3; width:100%; max-width:440px; padding:0 22px;
+    display:flex; flex-direction:column; align-items:center;
+    margin-bottom:calc(46px + env(safe-area-inset-bottom));
     text-align:center; text-shadow:0 2px 18px rgba(0,0,0,.85);
     animation:splashBrand 1s cubic-bezier(.2,.8,.25,1) .1s both;
   }
   @keyframes splashBrand{ from{opacity:0; transform:translateY(12px)} to{opacity:1; transform:none} }
+  @keyframes cuePulse{
+    0%,100%{border-color:rgba(255,255,255,.24); box-shadow:0 6px 22px rgba(0,0,0,.35), inset 0 1px 0 rgba(255,255,255,.16)}
+    50%{border-color:rgba(255,255,255,.55); box-shadow:0 6px 26px rgba(0,0,0,.4), inset 0 1px 0 rgba(255,255,255,.25), 0 0 22px -2px var(--sp-a,#ff6b6b)}
+  }
   @media (prefers-reduced-motion: reduce){
     .splash .s-bg{animation:none; transform:none}
     .splash .s-brand{animation:none}
+    .splash .s-cue{animation:none}
+  }
+  .splash .s-brand i{                 /* 장르 색 한 줄 — 제목 위의 포인트 */
+    display:block; width:52px; height:2px; margin:0 0 14px; border-radius:2px;
+    background:linear-gradient(90deg,rgba(255,255,255,0),var(--sp-a,#ff6b6b),var(--sp-b,var(--sp-a,#ff6b6b)),rgba(255,255,255,0));
+    box-shadow:0 0 20px var(--sp-a,#ff6b6b);
+  }
+  .splash .s-kicker{
+    display:block; margin:0 0 11px; font-style:normal; font-weight:600;
+    font-size:clamp(9px, 2.8vw, 10.5px); line-height:1.25; letter-spacing:.34em; text-indent:.34em;
+    color:var(--sp-k,var(--sp-a,#ff6b6b)); text-shadow:0 1px 10px rgba(0,0,0,.8);
   }
   .splash .s-brand b{
-    display:block; font-size:34px; font-weight:800; letter-spacing:6px; color:#fff;
+    display:block; font-size:clamp(30px, 9.4vw, 40px); font-weight:800; line-height:1.14;
+    letter-spacing:.2em; text-indent:.2em; color:#fff;
+    text-shadow:0 2px 24px rgba(0,0,0,.9);
+  }
+  @supports ((-webkit-background-clip:text) or (background-clip:text)){
+    .splash .s-brand b{
+      background:linear-gradient(180deg,#fff 0%,#fff 40%,var(--sp-a,#ff6b6b) 128%);
+      -webkit-background-clip:text; background-clip:text;
+      -webkit-text-fill-color:transparent; color:transparent; text-shadow:none;
+      filter:drop-shadow(0 2px 18px rgba(0,0,0,.9));
+    }
   }
   .splash .s-brand span{
-    display:block; margin-top:8px; font-size:13px; color:rgba(255,255,255,.75); letter-spacing:1px;
+    display:block; margin-top:12px; font-size:12.5px; line-height:1.5; word-break:keep-all;
+    color:rgba(255,255,255,.8); letter-spacing:.3px;
   }
+  .splash .s-cue{
+    display:inline-flex; align-items:center; gap:6px; margin-top:18px; padding:7px 15px 7px 17px;
+    font-style:normal; font-size:11.5px; font-weight:600; letter-spacing:.16em; text-indent:.16em;
+    color:rgba(255,255,255,.94); border-radius:999px;
+    background:rgba(255,255,255,.08); border:1px solid rgba(255,255,255,.24);
+    -webkit-backdrop-filter:blur(10px); backdrop-filter:blur(10px);
+    box-shadow:0 6px 22px rgba(0,0,0,.35), inset 0 1px 0 rgba(255,255,255,.16);
+    animation:cuePulse 2.6s ease-in-out infinite;
+  }
+  .splash .s-cue::after{content:"›"; font-size:15px; line-height:1; letter-spacing:0; text-indent:0; transform:translateY(-1px); color:var(--sp-a,#ff6b6b)}
+  @media (max-width:340px){ .splash .s-brand{padding:0 12px} .splash .s-kicker{letter-spacing:.24em; text-indent:.24em} }
+  .splash{--sp-a:#ffd166; --sp-b:#4ee1c2; --sp-k:#ffb3b0}
 
   /* ── 만화 목록 '만화 목록' ─────────────────
      헤더의 ▦ 를 누르면 전체 단편만화가 격자로 열린다.
@@ -655,8 +700,14 @@
 <body>
 <div class="splash" id="splash" aria-hidden="true">
   <div class="s-amb"></div>
-  <img class="s-bg" src="splash.webp" alt="" decoding="async" fetchpriority="high">
-  <div class="s-brand"><b>단편만화파일</b><span>단편 애니 · 만화 한 편씩</span></div>
+  <img class="s-bg" src="splash.webp?v=2" alt="" decoding="async" fetchpriority="high">
+  <div class="s-brand">
+    <i aria-hidden="true"></i>
+    <em class="s-kicker">POP COMIC · SHORT TOON MAGAZINE</em>
+    <b>단편만화파일</b>
+    <span>단편 애니 · 만화 한 편씩</span>
+    <em class="s-cue">탭하여 바로 보기</em>
+  </div>
 </div>
 <script>
 // 스플래시: 시간 기준으로 걷어낸다.
