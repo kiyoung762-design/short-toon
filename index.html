@@ -594,11 +594,18 @@
   /* ── 쿠팡 파트너스 한 줄 배너 (목록 맨 아래) ──────────
      목록 화면 맨 아래에만 붙는 얇은 띠 하나 — 영상(시청 화면)은 가리지 않는다.
      공정위 대가성 문구를 늘 함께 보이게 두고, ✕ 로 그날 하루 닫을 수 있다. */
+  /* ── 쿠팡 파트너스 한 줄 배너 (목록 맨 아래) ──────────
+     목록 화면 맨 아래에만 붙는 얇은 카드 — 영상(시청 화면)은 가리지 않는다.
+     바깥만 다크 라운드 카드(12px·은은한 테두리·정돈된 패딩)로 감싸고 안 문구만 쓴다.
+     쿠팡 이미지·iframe 은 쓰지 않고 변형(필터·자르기)도 하지 않는다.
+     '파트너스 활동' 라벨과 공정위 대가성 문구를 늘 함께 보이게 두고, ✕ 로 그날 하루 닫을 수 있다. */
   .cp-bar{
     flex:none; display:grid; grid-template-columns:1fr auto; align-items:center; column-gap:4px;
-    padding:4px 8px 5px 12px; padding-bottom:calc(5px + env(safe-area-inset-bottom));
-    background:linear-gradient(180deg, rgba(255,255,255,.055), rgba(255,255,255,.02));
-    border-top:1px solid rgba(255,255,255,.12);
+    margin:6px 10px calc(8px + env(safe-area-inset-bottom));
+    padding:7px 7px 6px 11px;
+    border-radius:12px; border:1px solid rgba(255,255,255,.14);
+    background:linear-gradient(180deg, rgba(255,255,255,.075), rgba(255,255,255,.028));
+    box-shadow:0 4px 14px rgba(0,0,0,.36), inset 0 1px 0 rgba(255,255,255,.05);
   }
   .cp-bar[hidden]{display:none}
   .cp-link{
@@ -606,22 +613,108 @@
     text-decoration:none; color:#fff;
   }
   .cp-link:active{opacity:.7}
+  .cp-tag{                              /* 작은 '파트너스 활동' 안내 라벨 */
+    flex:none; font-size:9px; font-weight:700; letter-spacing:.1px; line-height:1.5;
+    color:rgba(255,255,255,.74); background:rgba(255,255,255,.08);
+    border:1px solid rgba(255,255,255,.16); border-radius:5px; padding:1px 5px; white-space:nowrap;
+  }
   .cp-ic{flex:none; font-size:13px; line-height:1}
   .cp-label{
-    flex:0 1 auto; min-width:0; font-size:12px; font-weight:700; letter-spacing:-.2px;
+    flex:0 1 auto; min-width:0; font-size:11.5px; font-weight:700; letter-spacing:-.2px;
     white-space:nowrap; overflow:hidden; text-overflow:ellipsis;
   }
-  .cp-cta{flex:none; font-size:11px; font-weight:700; letter-spacing:-.2px; color:#ffb000; white-space:nowrap}
+  .cp-cta{flex:none; font-size:11px; font-weight:800; letter-spacing:-.2px; color:#ffb000; white-space:nowrap}
   .cp-x{
-    flex:none; width:30px; height:30px; border-radius:50%; display:grid; place-items:center;
+    flex:none; width:28px; height:28px; border-radius:50%; display:grid; place-items:center;
     background:rgba(255,255,255,.07); border:1px solid rgba(255,255,255,.12);
     color:rgba(255,255,255,.7); font-size:12px; line-height:1;
   }
   .cp-x:active{transform:scale(.93)}
   .cp-note{
-    grid-column:1 / -1; margin:0 0 1px; font-size:10px; font-weight:400; line-height:1.35;
-    letter-spacing:-.1px; color:rgba(255,255,255,.62); word-break:keep-all;
+    grid-column:1 / -1; margin:0 0 1px; font-size:9.5px; font-weight:400; line-height:1.35;
+    letter-spacing:-.1px; color:rgba(255,255,255,.56); word-break:keep-all;
   }
+
+  /* ── 목록·피드 사이 추천 카드 — 쿠팡 배너와 자사 앱 하우스 배너가 번갈아 ──────────
+     영상 N편마다 [쿠팡 카드] → [하우스 앱 카드] 를 차례로 끼워 넣는다.
+     · 쿠팡 카드(.cp-card): 바깥만 다크 라운드 카드(12px)로 감싼 링크 한 줄. 문구·링크는 중앙 ads.json coupang.
+     · 하우스 카드(.house-card): 중앙 ads.json house_ads(정예 7종)가 순서대로 돌고,
+       앱별 accent 색 왼쪽 기둥·테두리·배지·버튼으로 어두운 목록에서도 한눈에 들어오게 한다. */
+  .cp-card{
+    position:relative; display:flex; flex-direction:column; gap:4px; width:100%; box-sizing:border-box;
+    padding:10px 12px 9px; border-radius:12px; text-decoration:none; color:#fff;
+    border:1px solid rgba(255,255,255,.14);
+    background:linear-gradient(180deg, rgba(255,255,255,.075), rgba(255,255,255,.028));
+    box-shadow:0 4px 14px rgba(0,0,0,.34), inset 0 1px 0 rgba(255,255,255,.05);
+  }
+  .cp-card[hidden]{display:none}
+  .cp-card:active{transform:scale(.99)}
+  .cp-card .cp-card-row{display:flex; align-items:center; gap:7px; min-width:0}
+  .cp-card .cp-label{flex:0 1 auto; min-width:0; font-size:12.5px; font-weight:700; letter-spacing:-.2px;
+    white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+  .cp-card .cp-cta{
+    flex:none; margin-left:auto; height:28px; padding:0 10px; border-radius:8px;
+    display:inline-flex; align-items:center; gap:3px;
+    font-size:11.5px; font-weight:800; letter-spacing:-.2px; color:#ffcf4d;
+    background:rgba(255,176,0,.14); border:1px solid rgba(255,176,0,.42); white-space:nowrap;
+  }
+  .cp-card .cp-note{margin:0; font-size:9.5px; color:rgba(255,255,255,.52)}
+
+  .house-card{
+    position:relative; display:flex; align-items:center; gap:11px; overflow:hidden;
+    width:100%; box-sizing:border-box; padding:13px 13px 13px 17px; border-radius:14px;
+    text-decoration:none; color:#fff;
+    background:
+      radial-gradient(130% 140% at 0% 0%, var(--hc-soft, rgba(255,255,255,.16)), rgba(0,0,0,0) 62%),
+      linear-gradient(155deg, #191920, #0f0f14 70%);
+    border:1.5px solid var(--hc-line, rgba(255,255,255,.45));
+    box-shadow:0 6px 20px rgba(0,0,0,.46), inset 0 1px 0 rgba(255,255,255,.08);
+  }
+  .house-card[hidden]{display:none}
+  .house-card::before{                  /* 왼쪽 accent 기둥 — 앱 색으로 또렷하게 */
+    content:""; position:absolute; left:0; top:0; bottom:0; width:5px;
+    background:linear-gradient(180deg, var(--hc, #fff), var(--hc-dim, rgba(255,255,255,.5)));
+  }
+  .house-card:active{transform:scale(.985)}
+  .house-card .hc-ic{
+    flex:none; width:42px; height:42px; border-radius:12px; display:grid; place-items:center;
+    font-size:22px; line-height:1; background:var(--hc-soft, rgba(255,255,255,.14));
+    border:1px solid var(--hc-line, rgba(255,255,255,.4));
+  }
+  .house-card .hc-meta{flex:1 1 auto; min-width:0; display:flex; flex-direction:column; gap:4px}
+  .house-card .hc-top{display:flex; align-items:center; gap:6px; min-width:0}
+  .house-card .hc-badge{
+    flex:none; font-size:10px; font-weight:800; letter-spacing:.1px; line-height:1.5;
+    color:#0b0b0f; background:var(--hc, #fff); border-radius:5px; padding:2px 6px;
+  }
+  .house-card .hc-name{
+    flex:0 1 auto; min-width:0; font-size:17px; font-weight:800; letter-spacing:-.4px; color:#fff;
+    text-shadow:0 1px 2px rgba(0,0,0,.55);
+    white-space:nowrap; overflow:hidden; text-overflow:ellipsis;
+  }
+  .house-card .hc-line{
+    font-size:12.5px; font-weight:500; line-height:1.45; color:rgba(255,255,255,.9); letter-spacing:-.2px;
+    word-break:keep-all;
+    display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden;
+  }
+  .house-card .hc-cta{
+    flex:none; display:inline-flex; align-items:center; justify-content:center; gap:3px;
+    min-width:66px; height:40px; padding:0 12px; border-radius:12px; box-sizing:border-box;
+    font-size:13.5px; font-weight:800; letter-spacing:-.2px; color:#0b0b0f;
+    background:linear-gradient(180deg, var(--hc, #fff), var(--hc-dim, var(--hc, #ddd)));
+    box-shadow:0 4px 14px var(--hc-glow, rgba(0,0,0,.4)), inset 0 1px 0 rgba(255,255,255,.45);
+    white-space:nowrap;
+  }
+  .house-card .hc-cta .hc-arrow{font-size:14px; line-height:1; margin-top:-1px}
+  /* 피드(영상 화면) 캡션 아래에 붙는 변형 — 목록 카드와 같은 모양을 조금 낮춰 쓴다 */
+  .info .house-card{margin-top:10px; padding:10px 11px 10px 15px; gap:9px}
+  .info .house-card .hc-ic{width:36px; height:36px; font-size:19px; border-radius:10px}
+  .info .house-card .hc-name{font-size:15px}
+  .info .house-card .hc-line{font-size:11.5px; -webkit-line-clamp:2}
+  .info .house-card .hc-cta{height:34px; min-width:56px; padding:0 10px; font-size:12px}
+  .info .cp-card{margin-top:10px; padding:8px 10px 7px}
+  .info .cp-card .cp-label{font-size:11.5px}
+  .info .cp-card .cp-cta{height:26px; font-size:11px; padding:0 8px}
 
   .sh-empty{padding:48px 20px; text-align:center;
     color:rgba(255,255,255,.5); font-size:12.5px; line-height:1.6}
@@ -809,6 +902,7 @@
   <div class="sheet-body" id="sheetBody"></div>
   <div class="cp-bar" id="cpBar" role="complementary" aria-label="광고 · 쿠팡" hidden>
     <a class="cp-link" id="cpLink" href="https://link.coupang.com/re/AFFSRP?pageKey=%EB%A7%8C%ED%99%94%EC%B1%85&lptag=AF1925764" target="_blank" rel="noopener sponsored" data-coupang="AF1925764">
+      <span class="cp-tag">파트너스 활동</span>
       <span class="cp-ic" aria-hidden="true">🛒</span>
       <span class="cp-label" id="cpLabel">만화책·드로잉북·태블릿 거치대</span>
       <span class="cp-cta">쿠팡에서 보기 ›</span>
@@ -1147,6 +1241,7 @@
         if (timer) clearTimeout(timer);
         applyAdSwitch(j && j.apps ? j.apps : j);
         applyCoupangSwitch(j && j.coupang);
+        applyHouseAds(j && j.house_ads);
       })
       .catch(function () { if (timer) clearTimeout(timer); });
   }
@@ -1177,17 +1272,28 @@
   }
   function renderCoupangBar() {
     var el = $("#cpBar");
-    if (!el) return;
     var off = false;
     try { off = localStorage.getItem(COUPANG_OFF_KEY) === coupangToday(); } catch (e) {}
     var show = COUPANG.enabled && !!COUPANG.label && !!COUPANG.query && !off;
-    el.hidden = !show;
-    if (!show) return;
-    var a = $("#cpLink");
-    if (a) a.href = coupangUrl(COUPANG);
-    var lb = $("#cpLabel"); if (lb) lb.textContent = COUPANG.label;
-    var nt = $("#cpNote"); if (nt) nt.textContent = COUPANG.disclosure;
-    el.setAttribute("aria-label", "광고 · 쿠팡 " + COUPANG.label);
+    if (el) {
+      el.hidden = !show;
+      if (show) {
+        var a = $("#cpLink");
+        if (a) a.href = coupangUrl(COUPANG);
+        var lb = $("#cpLabel"); if (lb) lb.textContent = COUPANG.label;
+        var nt = $("#cpNote"); if (nt) nt.textContent = COUPANG.disclosure;
+        el.setAttribute("aria-label", "광고 · 쿠팡 " + COUPANG.label);
+      }
+    }
+    /* 목록·피드 사이에 끼어 있는 쿠팡 카드도 같은 중앙 설정(문구·링크·켬/끔·하루 닫기)을 따른다 */
+    var cards = document.querySelectorAll(".cp-card");
+    for (var i = 0; i < cards.length; i++) {
+      cards[i].hidden = !show;
+      cards[i].href = coupangUrl(COUPANG);
+      var cl = cards[i].querySelector(".cp-label"); if (cl) cl.textContent = COUPANG.label;
+      var cn = cards[i].querySelector(".cp-note"); if (cn) cn.textContent = COUPANG.disclosure;
+      cards[i].setAttribute("aria-label", "광고 · 쿠팡 " + COUPANG.label + " (새 창)");
+    }
   }
   function applyCoupangSwitch(c) {
     if (!c || typeof c !== "object") return;
@@ -1210,8 +1316,123 @@
       var el = $("#cpBar");
       if (el) el.hidden = true;
       try { localStorage.setItem(COUPANG_OFF_KEY, coupangToday()); } catch (e) {}
+      renderCoupangBar();
     });
     renderCoupangBar();
+  }
+
+  /* ── 중앙 house_ads — 다온소프트 정예 앱 7종 하우스 배너 ──────────────────
+     https://kiyoung762-design.github.io/ads.json 의 house_ads 하나만 고치면 영상모음 앱 전부에
+     바로 반영된다(앱 추가·문구·링크·켬/끔). 아래 HOUSE_ADS 는 ads.json 을 못 읽었을 때 쓰는 기본값이다.
+     노출 순서: 서식왕 → 세모판 → 운명 → 루미 → 모찌 캣 머지 → 별빛 용병단 → 스팟ON (enabled 항목만). */
+  var HOUSE_ADS = [{"id": "seosikwang", "name": "서식왕", "tagline": "정부·은행 공식 서식 18,556종, 검색 한 번에 원본 그대로", "badge": "인기 유틸", "icon": "📄", "cta": "열기", "url": "https://kiyoung762-design.github.io/docuhub/", "accent": "#f5b63f", "enabled": true}, {"id": "semopan", "name": "세모판", "tagline": "판례·결정 124,862건을 만화와 말풍선으로 쉽게", "badge": "추천 앱", "icon": "⚖️", "cta": "열기", "url": "https://kiyoung762-design.github.io/panrye/", "accent": "#5aa2ff", "enabled": true}, {"id": "unmyeong", "name": "운명", "tagline": "4개국 사주팔자와 2027 정미년 총운, 무료로 풀어 보기", "badge": "추천 앱", "icon": "🔮", "cta": "열기", "url": "https://kiyoung762-design.github.io/saju-on/", "accent": "#b68cff", "enabled": true}, {"id": "lumi", "name": "루미 LUMI", "tagline": "100% 무료 필름·AI 카메라, 감성 사진 한 장", "badge": "추천 앱", "icon": "📸", "cta": "열기", "url": "https://kiyoung762-design.github.io/retroon/", "accent": "#ff8a7a", "enabled": true}, {"id": "mochi-cat-merge", "name": "모찌 캣 머지", "tagline": "20단계 귀여운 떡고양이를 합치는 머지 퍼즐", "badge": "무료 게임", "icon": "🍡", "cta": "플레이", "url": "https://kiyoung762-design.github.io/mochi-cat-merge/", "accent": "#ff9ec4", "enabled": true}, {"id": "starlight-brigade", "name": "별빛 용병단", "tagline": "SD 영웅 12종 합체, 머지 로그라이크 디펜스", "badge": "무료 게임", "icon": "⚔️", "cta": "플레이", "url": "https://kiyoung762-design.github.io/starlight-brigade/", "accent": "#7fd8ff", "enabled": true}, {"id": "spot-on", "name": "스팟ON", "tagline": "24스테이지 240곳, 두 그림에서 다른 곳을 찾아라", "badge": "무료 게임", "icon": "🔍", "cta": "플레이", "url": "https://kiyoung762-design.github.io/spot-on/", "accent": "#4ade9a", "enabled": true}];
+  var houseAds = null;
+  function activeHouseAds() {
+    var src = (houseAds !== null) ? houseAds : HOUSE_ADS;
+    var out = [];
+    for (var i = 0; i < src.length; i++) {
+      var a = src[i];
+      if (a && a.enabled !== false && a.name && a.url) out.push(a);
+    }
+    return out;
+  }
+  function applyHouseAds(arr) {
+    if (!arr || typeof arr.length !== "number") return;
+    houseAds = arr;
+    refreshHouseCards();
+  }
+  function houseAdAt(n) {
+    var list = activeHouseAds();
+    return list.length ? list[n % list.length] : null;
+  }
+  function hcRgba(hex, a) {
+    var h = String(hex || "").replace("#", "");
+    if (h.length === 3) h = h[0] + h[0] + h[1] + h[1] + h[2] + h[2];
+    if (!/^[0-9a-fA-F]{6}$/.test(h)) return "rgba(255,255,255," + a + ")";
+    var n = parseInt(h, 16);
+    return "rgba(" + ((n >> 16) & 255) + "," + ((n >> 8) & 255) + "," + (n & 255) + "," + a + ")";
+  }
+  function hcDark(hex, f) {
+    var h = String(hex || "").replace("#", "");
+    if (h.length === 3) h = h[0] + h[0] + h[1] + h[1] + h[2] + h[2];
+    if (!/^[0-9a-fA-F]{6}$/.test(h)) return hex || "#ffffff";
+    var n = parseInt(h, 16);
+    var s = function (v) { return ("0" + v.toString(16)).slice(-2); };
+    return "#" + s(Math.round(((n >> 16) & 255) * (1 - f))) + s(Math.round(((n >> 8) & 255) * (1 - f)))
+      + s(Math.round((n & 255) * (1 - f)));
+  }
+  function paintHouseCard(el, n) {
+    var a = houseAdAt(n);
+    if (!a) { el.hidden = true; return; }
+    el.hidden = false;
+    el.href = a.url;
+    var c = /^#[0-9a-fA-F]{3}([0-9a-fA-F]{3})?$/.test(String(a.accent || "")) ? a.accent : "#9db4ff";
+    el.style.setProperty("--hc", c);
+    el.style.setProperty("--hc-soft", hcRgba(c, .22));
+    el.style.setProperty("--hc-line", hcRgba(c, .8));
+    el.style.setProperty("--hc-dim", hcDark(c, .16));
+    el.style.setProperty("--hc-glow", hcRgba(c, .34));
+    el.setAttribute("data-house-id", a.id || "");
+    el.setAttribute("aria-label", "다온소프트 추천 앱 · " + a.name + " — " + (a.tagline || "") + " (새 창)");
+    while (el.firstChild) el.removeChild(el.firstChild);
+    var ic = document.createElement("span"); ic.className = "hc-ic"; ic.setAttribute("aria-hidden", "true");
+    ic.textContent = a.icon || "✨";
+    var meta = document.createElement("span"); meta.className = "hc-meta";
+    var top = document.createElement("span"); top.className = "hc-top";
+    var bd = document.createElement("span"); bd.className = "hc-badge"; bd.textContent = a.badge || "추천 앱";
+    var nm = document.createElement("span"); nm.className = "hc-name"; nm.textContent = a.name;
+    top.appendChild(bd); top.appendChild(nm);
+    var ln = document.createElement("span"); ln.className = "hc-line"; ln.textContent = a.tagline || "";
+    meta.appendChild(top); meta.appendChild(ln);
+    var cta = document.createElement("span"); cta.className = "hc-cta";
+    var ct = document.createElement("span"); ct.textContent = a.cta || "열기";
+    var ar = document.createElement("span"); ar.className = "hc-arrow"; ar.setAttribute("aria-hidden", "true"); ar.textContent = "›";
+    cta.appendChild(ct); cta.appendChild(ar);
+    el.appendChild(ic); el.appendChild(meta); el.appendChild(cta);
+  }
+  function makeHouseCardEl(n) {
+    if (!houseAdAt(n)) return null;
+    var el = document.createElement("a");
+    el.className = "house-card";
+    el.target = "_blank";
+    el.rel = "noopener noreferrer";
+    el.setAttribute("data-house-idx", String(n));
+    paintHouseCard(el, n);
+    return el;
+  }
+  function refreshHouseCards() {
+    var cards = document.querySelectorAll(".house-card[data-house-idx]");
+    for (var i = 0; i < cards.length; i++) {
+      paintHouseCard(cards[i], Number(cards[i].getAttribute("data-house-idx")) || 0);
+    }
+  }
+
+  /* ── 목록·피드 사이에 끼는 쿠팡 파트너스 카드 ─────────────────────
+     바깥만 다크 라운드 카드로 감싼 링크 한 줄 — 쿠팡 이미지·iframe 은 쓰지 않고 변형하지도 않는다.
+     문구·검색어·링크·공정위 문구는 COUPANG(중앙 ads.json coupang)을 그대로 따른다. */
+  function coupangShowNow() {
+    if (!COUPANG.enabled || !COUPANG.label || !COUPANG.query) return false;
+    try { if (localStorage.getItem(COUPANG_OFF_KEY) === coupangToday()) return false; } catch (e) {}
+    return true;
+  }
+  function makeCoupangCard() {
+    var a = document.createElement("a");
+    a.className = "cp-card";
+    a.href = coupangUrl(COUPANG);
+    a.target = "_blank";
+    a.rel = "noopener sponsored";
+    a.setAttribute("data-coupang", COUPANG.partnerId || "AF1925764");
+    a.setAttribute("aria-label", "광고 · 쿠팡 " + COUPANG.label + " (새 창)");
+    var row = document.createElement("span"); row.className = "cp-card-row";
+    var tag = document.createElement("span"); tag.className = "cp-tag"; tag.textContent = "파트너스 활동";
+    var ic = document.createElement("span"); ic.className = "cp-ic"; ic.setAttribute("aria-hidden", "true"); ic.textContent = "🛒";
+    var lb = document.createElement("span"); lb.className = "cp-label"; lb.textContent = COUPANG.label || "";
+    var cta = document.createElement("span"); cta.className = "cp-cta"; cta.textContent = "쿠팡에서 보기 ›";
+    row.appendChild(tag); row.appendChild(ic); row.appendChild(lb); row.appendChild(cta);
+    var nt = document.createElement("span"); nt.className = "cp-note"; nt.textContent = COUPANG.disclosure || "";
+    a.appendChild(row); a.appendChild(nt);
+    if (!coupangShowNow()) a.hidden = true;
+    return a;
   }
 
   function makePromo(n) {
@@ -1242,7 +1463,7 @@
      영상 칸보다 크게(아이콘 88px·두 줄 문구·'지금 열기' 버튼) 둔다.
      분류·'안 본 영상만'과 상관없이 흐름에 섞이지만,
      편수(칩 숫자·"N편")에는 넣지 않는다 — 광고가 영상 수를 부풀리면 안 된다. */
-  var AD_GAP = 8;          // 영상 8칸마다 광고 1칸 — 자사 앱 6개가 차례로 돌고 목록마다 모두 한 번씩은 나온다
+  var HOUSE_GAP = 5;       // 영상 5칸마다 [쿠팡 카드 → 하우스 앱 카드] 한 쌍 — 서식왕→세모판→운명→루미→모찌→별빛→스팟ON 순환
   function makeAdCard(n) {
     var p = PROMOS[n % PROMOS.length];
     var a = document.createElement("a");
@@ -1357,7 +1578,10 @@
     info.appendChild(seen);
     info.appendChild(h);
     info.appendChild(sub);
-    if (i % 10 === 9) info.appendChild(makePromo(Math.floor(i / 10)));   // 10편에 하나면 충분하다
+    /* 영상 사이 캡션 아래 — 10편마다 한 번씩 쿠팡 카드와 자사 앱 하우스 카드가 번갈아 붙는다.
+       (영상 → 쿠팡 → 서식왕 → 영상 → 쿠팡 → 세모판 …) 슬라이드 순서는 그대로 둔다. */
+    if (i % 10 === 4) info.appendChild(makeCoupangCard());
+    if (i % 10 === 9) { var hcInfo = makeHouseCardEl(Math.floor(i / 10)); if (hcInfo) info.appendChild(hcInfo); }
 
     var rail = document.createElement("div");
     rail.className = "rail";
@@ -2765,9 +2989,13 @@
       grid.appendChild(em);
     }
     var curId = appMode === "feed" && VIEW[idx] ? VIEW[idx].id : "";
-    var adN = 0;
+    var houseN = 0;
     items.forEach(function (v, i) {
-      if (i && i % AD_GAP === 0) grid.appendChild(makeAdCard(adN++));   // 영상 8칸마다 광고 1칸
+      if (i && i % HOUSE_GAP === 0) {          // 영상 → 쿠팡 → 서식왕 → 영상 → 쿠팡 → 세모판 …
+        grid.appendChild(makeCoupangCard());
+        var hcList = makeHouseCardEl(houseN);
+        if (hcList) { grid.appendChild(hcList); houseN++; }
+      }
       grid.appendChild(makeCard(v, i, v.id === curId));
     });
     sheetBodyEl.appendChild(grid);
