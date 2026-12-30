@@ -901,7 +901,7 @@
   <div class="chips" id="sheetChips" role="tablist" aria-label="만화 분류"></div>
   <div class="sheet-body" id="sheetBody"></div>
   <div class="cp-bar" id="cpBar" role="complementary" aria-label="광고 · 쿠팡" hidden>
-    <a class="cp-link" id="cpLink" href="https://www.coupang.com/np/search?q=%EB%A7%8C%ED%99%94%EC%B1%85&lptag=AF1925764&src=1139000&spec=10799999&addtag=200" target="_blank" rel="noopener sponsored" data-coupang="AF1925764">
+    <a class="cp-link" id="cpLink" href="https://link.coupang.com/re/AFFSRP?pageKey=%EB%A7%8C%ED%99%94%EC%B1%85&lptag=AF1925764" target="_blank" rel="noopener sponsored" data-coupang="AF1925764">
       <span class="cp-tag">파트너스 활동</span>
       <span class="cp-ic" aria-hidden="true">🛒</span>
       <span class="cp-label" id="cpLabel">만화책·드로잉북·태블릿 거치대</span>
@@ -1251,12 +1251,12 @@
      목록 화면 맨 아래에만 붙는 얇은 띠 하나 — 영상(시청 화면)은 가리지 않는다.
      문구·검색어·링크·공정위 문구는 중앙 스위치 ads.json 의 coupang 이 우선하고,
      읽지 못하면 아래 기본값을 그대로 쓴다. coupang.enabled 를 false 로 바꾸면
-     영상모음 9개 앱에서 한 번에 꺼진다. 링크는 쿠팡 파트너스 검색 링크
-     (www.coupang.com/np/search?q=검색어&lptag=AF1925764 — 앱 웹뷰에서도 바로 열리는 쿠팡 웹 검색 주소)다. */
+     영상모음 9개 앱에서 한 번에 꺼진다. 링크는 쿠팡 파트너스 검색 딥링크
+     (link.coupang.com/re/AFFSRP?pageKey=검색어&lptag=AF1925764)다. */
   var COUPANG = {
     enabled: true,
     partnerId: "AF1925764",
-    link: "https://www.coupang.com/np/search?q={q}&lptag={partner_id}&src=1139000&spec=10799999&addtag=200",
+    link: "https://link.coupang.com/re/AFFSRP?pageKey={q}&lptag={partner_id}",
     label: "만화책·드로잉북·태블릿 거치대",
     query: "만화책",
     disclosure: "이 배너는 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다."
